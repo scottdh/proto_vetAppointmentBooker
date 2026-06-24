@@ -138,7 +138,8 @@ const WhenSection = forwardRef<SectionFocusHandle, Props>(function WhenSection({
                   {slots.length === 0 ? (
                     <Text type="secondary" style={{ fontSize: 12, paddingTop: 8 }}>— none nearby —</Text>
                   ) : (
-                    slots.map((slot, i) => {
+                    // Proximity decides which slots appear; display them chronologically.
+                    [...slots].sort((a, b) => a.datetime.getTime() - b.datetime.getTime()).map((slot, i) => {
                       const exact = exactMatch(slot)
                       return (
                         <button
